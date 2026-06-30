@@ -42,8 +42,8 @@ export default function Dashboard() {
       .finally(() => {
 
         setLoading(false);
-    });
-      
+      });
+
 
   }, []);
 
@@ -110,7 +110,7 @@ export default function Dashboard() {
                 Name
               </th>
 
-              
+
 
               <th className="p-3">
                 Course
@@ -212,7 +212,7 @@ export default function Dashboard() {
                 <td className="p-3 font-semibold text-green-600">
 
                   {student["Full_Payment"]
-                    ? `₹${student["Full_Payment"]}`
+                    ? `Rs.${student["Full_Payment"]}`
                     : "-"}
 
                 </td>
@@ -224,7 +224,7 @@ export default function Dashboard() {
                 <td className="p-3">
 
                   {student["Installment_1"]
-                    ? `₹${student["Installment_1"]}`
+                    ? `Rs.${student["Installment_1"]}`
                     : "-"}
 
                 </td>
@@ -236,7 +236,7 @@ export default function Dashboard() {
                 <td className="p-3">
 
                   {student["Installment_2"]
-                    ? `₹${student["Installment_2"]}`
+                    ? `Rs.${student["Installment_2"]}`
                     : "-"}
 
                 </td>
@@ -259,29 +259,29 @@ export default function Dashboard() {
 
                         try {
 
-                            setGeneratingRow(student.rowNumber);
-                          
-                            await fetch(
-                                `${SCRIPT_URL}?action=invoice&row=${student.rowNumber}`
-                              );
-                          
-                          
-                          } catch (error) {
-                          
-                            console.error(error);
-                          
-                          } finally {
-                          
-                            setGeneratingRow(null);
-                            setShowSuccess(true);
-                              
-                          
-                            setTimeout(() => {
-                              setShowSuccess(false);
-                            }, 3000);
+                          setGeneratingRow(student.rowNumber);
 
-                          
-                          }
+                          await fetch(
+                            `${SCRIPT_URL}?action=invoice&row=${student.rowNumber}`
+                          );
+
+
+                        } catch (error) {
+
+                          console.error(error);
+
+                        } finally {
+
+                          setGeneratingRow(null);
+                          setShowSuccess(true);
+
+
+                          setTimeout(() => {
+                            setShowSuccess(false);
+                          }, 3000);
+
+
+                        }
 
                       }}
 
@@ -299,10 +299,9 @@ export default function Dashboard() {
                         py-2
                         rounded-lg
 
-                        ${
-                          generatingRow === student.rowNumber
-                            ? "bg-gray-400 cursor-not-allowed"
-                            : "bg-blue-500 hover:bg-blue-600"
+                        ${generatingRow === student.rowNumber
+                          ? "bg-gray-400 cursor-not-allowed"
+                          : "bg-blue-500 hover:bg-blue-600"
                         }
                       `}
                     >
@@ -379,9 +378,9 @@ export default function Dashboard() {
       </div>
 
 
-{showSuccess && (
-  <div
-    className="
+      {showSuccess && (
+        <div
+          className="
       fixed
       top-5
       right-5
@@ -394,10 +393,10 @@ export default function Dashboard() {
       animate-bounce
       z-50
     "
-  >
-    ✅ Successfully stored in Google Drive
-  </div>
-)}
+        >
+          ✅ Successfully stored in Google Drive
+        </div>
+      )}
 
     </div>
 
